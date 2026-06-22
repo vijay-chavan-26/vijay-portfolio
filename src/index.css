@@ -1,0 +1,421 @@
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@300,400,500,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #00D9FF;
+  --accent-green: #00FF88;
+  --accent-purple: #7C3AED;
+  --accent-orange: #FF6B35;
+  --bg-dark: #060A12;
+  --bg-surface: #0F1B2E;
+
+  /* ── Theme-driven RGB tokens (consumed by tailwind.config.js) ──
+     "dark-950..500" = page/panel background steps (darkest → lighter)
+     "fg"            = foreground/text/border base — flips to near-black in light mode
+     "ink"           = FIXED near-black, never flips — for text on bright buttons
+     "primary"       = main accent color — flips with theme
+     Components use bg-dark-950, text-fg/NN, border-fg/NN, text-ink;
+     changing these variables re-themes the entire site automatically. */
+
+  /* DARK MODE — deep indigo-navy, not flat black, so depth/shadows read */
+  --c-dark-950: 6 9 18;        /* #060912 page background — indigo-black */
+  --c-dark-900: 11 16 30;      /* #0B101E panel base */
+  --c-dark-800: 17 25 44;      /* #11192C cards */
+  --c-dark-700: 24 35 58;      /* #18233A elevated surfaces */
+  --c-dark-600: 32 46 74;      /* #202E4A borders/dividers */
+  --c-dark-500: 44 61 94;      /* #2C3D5E lighter accents */
+  --c-fg: 237 242 250;         /* #EDF2FA foreground — soft off-white, not pure white (less harsh) */
+  --c-ink: 4 6 12;              /* fixed dark — never flips with theme */
+  --c-primary: 0 217 255;      /* #00D9FF cyan — neon works on dark bg */
+}
+
+html.light {
+  color-scheme: light;
+  /* ── LIGHT MODE — Warm Ivory × Deep Charcoal premium palette ──
+     Inspired by luxury editorial & high-end SaaS (Stripe, Linear, Notion).
+     Page: warm-ivory parchment (#F5F3EE) — far from clinical white.
+     Cards: rich cream (#FFFEFB) with warm-tinted shadows — not flat.
+     Foreground: deep warm charcoal (#1C1917) — not cold navy, not pure black.
+     Accent (primary): deep indigo-blue (#4338CA) — rich, visible, premium.
+     Borders: warm taupe tones — cohesive, never cold or blue-grey. */
+  --c-dark-950: 245 243 238;   /* #F5F3EE — warm ivory parchment page bg */
+  --c-dark-900: 255 254 251;   /* #FFFEFB — rich cream card surface */
+  --c-dark-800: 240 238 233;   /* #F0EEE9 — slightly deeper surface (inputs, code bg) */
+  --c-dark-700: 218 214 206;   /* #DAD6CE — warm taupe border/divider */
+  --c-dark-600: 188 183 172;   /* #BCB7AC — stronger border / muted element */
+  --c-dark-500: 120 113 100;   /* #787164 — secondary text / muted icons */
+  /* Deep warm charcoal — sophisticated, never harsh pure black */
+  --c-fg: 28 25 23;            /* #1C1917 — warm charcoal foreground */
+  /* --c-ink intentionally NOT redefined here — stays fixed dark in both themes */
+
+  /* PRIMARY flips to deep indigo-blue in light mode — replaces neon cyan */
+  --c-primary: 67 56 202;      /* #4338CA indigo-700 — rich, confident, not harsh */
+  --primary: #4338CA;          /* legacy var() references */
+
+  /* Light-mode accent tokens (used by supplementary overrides below) */
+  --light-accent:        #4338CA;
+  --light-accent-rgb:    67 56 202;
+  --light-accent-hover:  #3730A3;
+  --light-accent-sub:    #0891B2; /* sky-600 — secondary gradient stop */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+body {
+  @apply bg-dark-950 text-fg font-body overflow-x-hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  width: 100%;
+  position: relative;
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(0, 217, 255, 0.07) 0%, transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(124, 58, 237, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 50% 100%, rgba(0, 255, 136, 0.04) 0%, transparent 50%);
+  background-attachment: fixed;
+  /* native OS cursor — intentionally NOT cursor:none */
+}
+
+#root {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Decorative glow/orb layers must never create horizontal scroll */
+.glow-orb {
+  max-width: 100vw;
+}
+
+/* ── Global horizontal-scroll safety net ──
+   Catches any element (now or added later) that might push page width
+   beyond the viewport on small screens. */
+img, svg, video, canvas, table {
+  max-width: 100%;
+}
+section, header, footer, nav, main {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LIGHT MODE — Warm Ivory × Deep Charcoal supplementary overrides
+   Primary accent: deep indigo #4338CA (flips via --c-primary var)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Background: warm-ivory base, subtle indigo top-glow + sky bottom */
+html.light body {
+  background-image:
+    radial-gradient(ellipse 90% 45% at 50% -8%, rgba(67, 56, 202, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 35% at 100% 100%, rgba(8, 145, 178, 0.03) 0%, transparent 55%);
+  background-attachment: fixed;
+}
+
+/* ── Gradient text: indigo → sky-600 — rich, visible on ivory bg */
+html.light .gradient-text {
+  background-image: linear-gradient(135deg, #4338CA 0%, #0891B2 50%, #4338CA 100%);
+}
+
+/* ── Glass cards: rich cream surface, warm-tinted layered shadow */
+html.light .glass-card {
+  background: rgb(255 254 251 / 0.99);
+  border: 1px solid rgb(218 214 206 / 0.75);
+  box-shadow:
+    0 1px 3px  rgb(28 25 23 / 0.04),
+    0 4px 12px rgb(28 25 23 / 0.07),
+    0 0 0 0.5px rgb(218 214 206 / 0.5) inset;
+}
+
+/* ── Glow borders: warm taupe at rest, rich indigo on hover */
+html.light .glow-border {
+  border-color: rgb(218 214 206 / 0.85);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+html.light .glow-border:hover {
+  border-color: rgb(67 56 202 / 0.4);
+  box-shadow:
+    0 6px 20px rgb(28 25 23 / 0.09),
+    0 0 0 1px  rgb(67 56 202 / 0.10);
+}
+
+/* ── Card hover lift: warm elevated shadow + indigo accent ring */
+html.light .card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 10px 28px rgb(28 25 23 / 0.10),
+    0 2px  8px  rgb(28 25 23 / 0.06),
+    0 0 0 1px   rgb(67 56 202 / 0.14);
+}
+
+/* ── Terminal stays dark — intentional contrast island on light page.
+   Text inside uses explicit light values (not theme fg) so it's always
+   readable on the dark #13192B background regardless of mode. */
+html.light .terminal {
+  background: #13192B;
+  border: 1px solid rgb(28 25 23 / 0.14);
+  box-shadow:
+    0 8px 28px rgb(28 25 23 / 0.13),
+    0 2px 6px  rgb(28 25 23 / 0.07);
+}
+html.light .terminal-bar {
+  background: #0D1220;
+}
+/* Force terminal inner text to be light-on-dark regardless of theme */
+html.light .terminal span {
+  color: inherit;
+}
+html.light .terminal .text-fg\/70  { color: rgba(220, 230, 248, 0.85) !important; }
+html.light .terminal .text-fg\/40  { color: rgba(180, 195, 220, 0.65) !important; }
+html.light .terminal .text-fg\/25  { color: rgba(160, 175, 205, 0.55) !important; }
+html.light .terminal .text-fg\/20  { color: rgba(140, 158, 195, 0.50) !important; }
+html.light .terminal .text-primary\/50 { color: rgba(99, 179, 237, 0.70) !important; }
+html.light .terminal .text-primary\/70 { color: rgba(129, 202, 248, 0.85) !important; }
+/* terminal bar title text */
+html.light .terminal-bar .text-fg\/25 { color: rgba(140, 158, 195, 0.55) !important; }
+
+/* ── Tag pills: indigo-tinted — rich and visible */
+html.light .tag-pill {
+  background:   rgb(67 56 202 / 0.07);
+  border-color: rgb(67 56 202 / 0.22);
+  color:        #3730A3;
+}
+html.light .tag-pill:hover {
+  background:   rgb(67 56 202 / 0.13);
+  border-color: rgb(67 56 202 / 0.40);
+  color:        #4338CA;
+  box-shadow:   0 0 10px rgb(67 56 202 / 0.10);
+}
+
+/* ── Section divider: faint indigo line */
+html.light .section-divider {
+  background: linear-gradient(90deg, transparent, rgb(67 56 202 / 0.18), transparent);
+}
+
+/* ── Section label accent line */
+html.light .section-label::before {
+  background: var(--light-accent);
+}
+
+/* ── Skill bar: indigo → sky gradient */
+html.light .skill-bar-fill {
+  background: linear-gradient(90deg, #4338CA, #0891B2);
+  box-shadow: 0 0 6px rgb(67 56 202 / 0.30);
+}
+
+/* ── Scrollbar */
+html.light ::-webkit-scrollbar-track { background: rgb(218 214 206 / 0.5); }
+html.light ::-webkit-scrollbar-thumb { background: rgb(67 56 202 / 0.28); border-radius: 2px; }
+html.light ::-webkit-scrollbar-thumb:hover { background: rgb(67 56 202 / 0.50); }
+
+/* ── Kill noise & suppress ambient orbs — clean ivory surface must stay clean */
+html.light body::after { opacity: 0; pointer-events: none; }
+html.light .glow-orb { opacity: 0.14; filter: blur(110px); }
+
+/* ── Dot grid: near-invisible warm taupe dots */
+html.light .dot-grid {
+  background-image: radial-gradient(circle, rgb(120 113 100 / 0.12) 1px, transparent 1px);
+}
+
+/* ── Link hover underline: indigo */
+html.light .link-hover::after {
+  background: var(--light-accent);
+}
+
+/* ── Gradient text purple variant */
+html.light .gradient-text-purple {
+  background-image: linear-gradient(135deg, #6D28D9 0%, #4338CA 100%);
+}
+
+/* ── Form inputs */
+html.light input, html.light select, html.light textarea {
+  color-scheme: light;
+  background: rgb(240 238 233 / 0.8);
+  border-color: rgb(218 214 206 / 0.9);
+}
+html.light input:focus, html.light select:focus, html.light textarea:focus {
+  border-color: rgb(67 56 202 / 0.45);
+  box-shadow: 0 0 0 3px rgb(67 56 202 / 0.08);
+  outline: none;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #020408; }
+::-webkit-scrollbar-thumb { background: rgba(0, 217, 255, 0.4); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 217, 255, 0.7); }
+
+/* Native OS cursor is used throughout — no custom cursor overlay */
+
+/* Noise overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.35;
+}
+
+/* Glass card */
+.glass-card {
+  @apply relative rounded-2xl border border-fg/5 bg-fg/[0.03] backdrop-blur-sm;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.03) inset,
+    0 8px 24px rgba(0,0,0,0.35),
+    0 24px 48px rgba(0,0,0,0.25);
+}
+
+/* Gradient text */
+.gradient-text {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, #00D9FF 0%, #00FF88 50%, #00D9FF 100%);
+  background-size: 200% auto;
+  animation: textShimmer 3s ease-in-out infinite;
+}
+.gradient-text-purple {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, #7C3AED 0%, #00D9FF 100%);
+}
+
+/* Glow border */
+.glow-border {
+  border: 1px solid rgba(0, 217, 255, 0.2);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.glow-border:hover {
+  border-color: rgba(0, 217, 255, 0.5);
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.15), inset 0 0 20px rgba(0, 217, 255, 0.05);
+}
+
+/* Section divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.3), transparent);
+}
+
+/* Tag pill */
+.tag-pill {
+  @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-mono font-medium;
+  @apply border border-primary/20 bg-primary/5 text-primary/80;
+  transition: all 0.2s ease;
+}
+.tag-pill:hover {
+  @apply border-primary/40 bg-primary/10 text-primary;
+  box-shadow: 0 0 12px rgba(0, 217, 255, 0.15);
+}
+
+/* Progress bar */
+.skill-bar { @apply relative h-1 rounded-full overflow-hidden bg-fg/5; }
+.skill-bar-fill {
+  @apply h-full rounded-full;
+  background: linear-gradient(90deg, #00D9FF, #00FF88);
+  box-shadow: 0 0 8px rgba(0, 217, 255, 0.5);
+  transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dot grid */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(0, 217, 255, 0.12) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* Marquee */
+.marquee-container { overflow: hidden; white-space: nowrap; }
+.marquee-track { display: inline-flex; gap: 3rem; }
+
+/* Hide native scrollbar on horizontal snap-scroll tracks (testimonials
+   carousel etc.) while keeping them scrollable via mouse drag/touch/arrows */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { scrollbar-width: none; -ms-overflow-style: none; }
+
+/* Glow orb */
+.glow-orb {
+  border-radius: 50%;
+  filter: blur(80px);
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Terminal */
+.terminal {
+  @apply font-mono text-sm;
+  @apply bg-dark-900 border border-fg/10 rounded-xl overflow-hidden;
+}
+.terminal-bar {
+  @apply flex items-center gap-2 px-4 py-3 border-b border-fg/5 bg-dark-800;
+}
+.terminal-dot { @apply w-3 h-3 rounded-full; }
+
+/* Link hover underline */
+.link-hover { @apply relative; }
+.link-hover::after {
+  content: '';
+  @apply absolute bottom-0 left-0 w-0 h-px bg-primary;
+  transition: width 0.3s ease;
+}
+.link-hover:hover::after { width: 100%; }
+
+/* Card hover lift */
+.card-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 217, 255, 0.1);
+}
+
+/* Section label */
+.section-label {
+  @apply inline-flex items-center gap-2 text-primary font-mono text-xs tracking-widest uppercase mb-4;
+}
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 24px; height: 1px;
+  background: var(--primary);
+}
+
+/* Blink cursor */
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.animate-blink { animation: blink 1s step-end infinite; }
+
+/* Text shimmer */
+@keyframes textShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Float */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+/* Glow pulse */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(0,217,255,0.3), 0 0 60px rgba(0,217,255,0.1); }
+  50% { box-shadow: 0 0 40px rgba(0,217,255,0.6), 0 0 100px rgba(0,217,255,0.2); }
+}
+.animate-glow-pulse { animation: glowPulse 3s ease-in-out infinite; }
+
+/* Spin slow */
+.animate-spin-slow { animation: spin 20s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-33.333%); }
+}
+.animate-marquee { animation: marquee 30s linear infinite; }
+
+/* (no mobile cursor overrides needed — native cursor is used everywhere) */
