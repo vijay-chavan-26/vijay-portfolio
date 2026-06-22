@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Send, Mail, Phone, MapPin, Clock, MessageSquare } from 'lucide-react';
+import {  Mail, Phone, MapPin, Clock, MessageSquare } from 'lucide-react';
 import { FiGithub, FiLinkedin } from 'react-icons/fi';
 import { SiWhatsapp } from 'react-icons/si';
 import { personalInfo } from '../../data/portfolio';
